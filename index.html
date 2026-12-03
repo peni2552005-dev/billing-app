@@ -413,30 +413,26 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
 .summary {
   display: grid;
   grid-template-columns: 1.52fr 0.78fr;
-  min-height: 132px;
+  min-height: 115px;
   font-size: 11.5px;
   font-weight: 700;
 }
 
 .summary-left {
-  padding: 10px 10px 8px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .balances {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .bal-row {
   display: grid;
   grid-template-columns: 145px 120px;
-}
-
-.note-line {
-  margin-top: 24px;
 }
 
 .summary-right {
@@ -549,11 +545,6 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
           <label for="billDate">Date (Editable / Live)</label>
           <input id="billDate">
         </div>
-
-        <div class="field full">
-          <label for="billNote">Note (Optional)</label>
-          <input id="billNote" placeholder="Enter note if any">
-        </div>
       </div>
     </div>
 
@@ -640,7 +631,6 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
               <div class="bal-row"><span>+ This Bill :</span><span id="printThis">0.00 DB</span></div>
               <div class="bal-row"><span>Net Balance :</span><span id="printNet">0.00 DB</span></div>
             </div>
-            <div class="note-line">Note : <span id="printNote"></span></div>
           </div>
 
           <div class="summary-right">
@@ -673,7 +663,7 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
   ctx.roundRect(0, 0, 512, 512, 96);
   ctx.fill();
 
-  const s = 5.12; // Scale from 100x100 viewBox to 512x512
+  const s = 5.12;
 
   // Orange Bulb Outline
   ctx.strokeStyle = "#f59e0b";
@@ -753,7 +743,7 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
   document.getElementById("manifestLink").href = URL.createObjectURL(manifestBlob);
 })();
 
-// Handle PWA Install Prompt (when hosted over HTTP/HTTPS/localhost)
+// Handle PWA Install Prompt
 let deferredPrompt;
 const installBtn = document.getElementById("installAppBtn");
 
@@ -995,7 +985,6 @@ function render() {
   $("printCity").textContent = $("city").value.trim() || "RAJKOT";
   $("printNo").textContent = $("billNo").value;
   $("printDate").textContent = $("billDate").value;
-  $("printNote").textContent = $("billNote").value.trim();
 
   localStorage.setItem(CITY_KEY, $("city").value);
 
@@ -1023,7 +1012,7 @@ function render() {
 
   const blankCell = document.querySelector(".blank-space td");
   if (blankCell) {
-    const calculatedHeight = Math.max(120, 560 - (cards.length * 27));
+    const calculatedHeight = Math.max(120, 577 - (cards.length * 27));
     blankCell.style.height = calculatedHeight + "px";
   }
 
@@ -1103,7 +1092,7 @@ addProduct("FLATINO WOOD 6 MO PLATE (HI-FI) BK", "2", "175.00");
 addProduct("FLATINO WOOD 4 MO PLATE (HI-FI) BK", "2", "145.00");
 addProduct("BLANK BLACK (HI-FI)", "20", "13.00");
 
-["customer", "city", "oldBalance", "billDate", "billNote"].forEach(id => {
+["customer", "city", "oldBalance", "billDate"].forEach(id => {
   $(id).addEventListener("input", render);
 });
 
@@ -1115,7 +1104,6 @@ $("newBill").addEventListener("click", () => {
   $("billDate").value = today();
   $("customer").value = "";
   $("oldBalance").value = "0";
-  $("billNote").value = "";
   $("productList").innerHTML = "";
   addProduct();
   render();
