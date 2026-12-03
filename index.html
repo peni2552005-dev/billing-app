@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Expert Light">
 <title>Expert Light Daily Memo</title>
 
-<!-- The PDF library loads from this CDN, so the app needs internet access to download PDFs. -->
+<!-- Dynamic App Icon & PWA Manifest injected via script below -->
+<link id="faviconLink" rel="icon" type="image/png">
+<link id="appleTouchIcon" rel="apple-touch-icon">
+<link id="manifestLink" rel="manifest">
+
+<!-- The PDF library loads from this CDN -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <style>
@@ -37,18 +46,19 @@ button { cursor: pointer; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-weight: 800;
 }
 
 .app-icon {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: linear-gradient(145deg, #fff, #dcefe4);
-  box-shadow: inset 0 0 0 1px #c8d8ce, 0 2px 5px #0006;
+  background: #ffffff;
+  box-shadow: 0 2px 6px #0008;
+  overflow: hidden;
 }
 
 .brand-title {
@@ -59,13 +69,24 @@ button { cursor: pointer; }
 .top-actions {
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
 .top-actions button {
   border: 0;
   border-radius: 7px;
-  padding: 10px 15px;
+  padding: 10px 14px;
   font-weight: 700;
+}
+
+.install-button {
+  color: #0f1c2e;
+  background: #f59e0b;
+  display: none;
+}
+
+.install-button.visible {
+  display: inline-block;
 }
 
 .new-button {
@@ -225,7 +246,7 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
   color: #162b40;
 }
 
-/* --- EXACT PRINT / PREVIEW MEMO STYLING MATCHING PHOTO --- */
+/* --- MEMO PREVIEW STYLING --- */
 .preview-wrap {
   min-width: 0;
   padding: 28px;
@@ -274,7 +295,6 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
   letter-spacing: 0.5px;
 }
 
-/* Gap bar between header and M/s box seen in photo */
 .memo-spacer-bar {
   height: 7px;
   border-bottom: 1px solid #111;
@@ -358,7 +378,6 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
   border-bottom: 1px solid #111;
 }
 
-/* Gap bar between table and Rs in words seen in photo */
 .memo-mid-gap {
   height: 6px;
   border-bottom: 1px solid #111;
@@ -460,7 +479,9 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
     min-height: 58px;
     padding: 9px 10px;
   }
-  .brand-title { font-size: 13px; }
+  .brand-title { font-size: 12px; }
+  .top-actions { gap: 6px; }
+  .top-actions button { padding: 8px 9px; font-size: 11px; }
   .workspace { padding: 10px; }
   .card { padding: 14px; }
 }
@@ -471,18 +492,29 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
 <header class="topbar">
   <div class="brand">
     <div class="app-icon" aria-label="Expert Light app icon">
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="2" y="2" width="28" height="28" rx="8" fill="#174d36"/>
-        <path d="M16 6a7 7 0 0 0-4.5 12.4c1 .8 1.5 1.8 1.6 3.1h5.8c.1-1.3.6-2.3 1.6-3.1A7 7 0 0 0 16 6Z"
-          fill="#ffe477" stroke="#fff" stroke-width="1.2"/>
-        <path d="M13.4 24h5.2M14.2 26h3.6"
-          stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Custom Expert Light Bulb + E Logo Icon -->
+      <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="20" fill="#ffffff"/>
+        <!-- Orange Bulb Outline -->
+        <path d="M56 18 C32 18, 22 36, 22 50 C22 63, 30 71, 35 76 L58 76"
+              fill="none" stroke="#f59e0b" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Orange Rays -->
+        <line x1="56" y1="8" x2="53" y2="15" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <line x1="70" y1="14" x2="64" y2="20" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <line x1="78" y1="26" x2="70" y2="30" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <line x1="80" y1="40" x2="72" y2="41" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <!-- Navy Bold E -->
+        <path d="M39 33 H62 V41 H48 V46 H60 V53 H48 V59 H62 V67 H39 Z" fill="#0f1c2e"/>
+        <!-- Navy Bulb Base -->
+        <rect x="35" y="81" width="23" height="4.5" rx="2.2" fill="#0f1c2e"/>
+        <rect x="38" y="88" width="17" height="4.5" rx="2.2" fill="#0f1c2e"/>
       </svg>
     </div>
     <div class="brand-title">EXPERT LIGHT DAILY MEMO</div>
   </div>
 
   <div class="top-actions">
+    <button class="install-button" id="installAppBtn" type="button">⬇ Install App</button>
     <button class="new-button" id="newBill" type="button">＋ New Bill</button>
     <button class="pdf-button" id="downloadPdf" type="button">⇩ Download PDF</button>
   </div>
@@ -628,12 +660,123 @@ input::placeholder { color: #9aa8bb; font-weight: 500; }
 </main>
 
 <script>
+// --- 1. GENERATE HIGH-RES APP ICON (512x512 PNG) & PWA MANIFEST ---
+(function setupAppIconAndManifest() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+
+  // White Rounded App Icon Background
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.roundRect(0, 0, 512, 512, 96);
+  ctx.fill();
+
+  const s = 5.12; // Scale from 100x100 viewBox to 512x512
+
+  // Orange Bulb Outline
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 7.5 * s;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(56 * s, 18 * s);
+  ctx.bezierCurveTo(32 * s, 18 * s, 22 * s, 36 * s, 22 * s, 50 * s);
+  ctx.bezierCurveTo(22 * s, 63 * s, 30 * s, 71 * s, 35 * s, 76 * s);
+  ctx.lineTo(58 * s, 76 * s);
+  ctx.stroke();
+
+  // Orange Rays
+  ctx.lineWidth = 5 * s;
+  const rays = [
+    [56, 8, 53, 15],
+    [70, 14, 64, 20],
+    [78, 26, 70, 30],
+    [80, 40, 72, 41]
+  ];
+  rays.forEach(([x1, y1, x2, y2]) => {
+    ctx.beginPath();
+    ctx.moveTo(x1 * s, y1 * s);
+    ctx.lineTo(x2 * s, y2 * s);
+    ctx.stroke();
+  });
+
+  // Navy Bold 'E'
+  ctx.fillStyle = "#0f1c2e";
+  ctx.beginPath();
+  ctx.moveTo(39 * s, 33 * s);
+  ctx.lineTo(62 * s, 33 * s);
+  ctx.lineTo(62 * s, 41 * s);
+  ctx.lineTo(48 * s, 41 * s);
+  ctx.lineTo(48 * s, 46 * s);
+  ctx.lineTo(60 * s, 46 * s);
+  ctx.lineTo(60 * s, 53 * s);
+  ctx.lineTo(48 * s, 53 * s);
+  ctx.lineTo(48 * s, 59 * s);
+  ctx.lineTo(62 * s, 59 * s);
+  ctx.lineTo(62 * s, 67 * s);
+  ctx.lineTo(39 * s, 67 * s);
+  ctx.closePath();
+  ctx.fill();
+
+  // Navy Bulb Base
+  ctx.beginPath();
+  ctx.roundRect(35 * s, 81 * s, 23 * s, 4.5 * s, 2.2 * s);
+  ctx.roundRect(38 * s, 88 * s, 17 * s, 4.5 * s, 2.2 * s);
+  ctx.fill();
+
+  const iconDataUrl = canvas.toDataURL("image/png");
+  document.getElementById("faviconLink").href = iconDataUrl;
+  document.getElementById("appleTouchIcon").href = iconDataUrl;
+
+  // Create Web App Manifest dynamically
+  const manifest = {
+    name: "Expert Light Daily Memo",
+    short_name: "Expert Light",
+    description: "Debit Memo & Billing App for Expert Light",
+    start_url: window.location.href,
+    display: "standalone",
+    background_color: "#eef3f8",
+    theme_color: "#050505",
+    icons: [
+      {
+        src: iconDataUrl,
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any maskable"
+      }
+    ]
+  };
+
+  const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+  document.getElementById("manifestLink").href = URL.createObjectURL(manifestBlob);
+})();
+
+// Handle PWA Install Prompt (when hosted over HTTP/HTTPS/localhost)
+let deferredPrompt;
+const installBtn = document.getElementById("installAppBtn");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.classList.add("visible");
+});
+
+installBtn.addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.classList.remove("visible");
+});
+
+// --- 2. BILLING & PRODUCT LOGIC ---
 const $ = id => document.getElementById(id);
 const CATALOG_KEY = "expertLightProducts_v2";
 const COUNTER_KEY = "expertLightBillCounter_v2";
 const CITY_KEY = "expertLightCity";
 
-// Default products pre-loaded from your photo + previous items
 const DEFAULT_PRODUCTS = [
   { name: "ECLASS 20A SWITCH BLACK (HI-FI)", rate: 80.00 },
   { name: "20A SOCKET BLACK (HI-FI)", rate: 110.00 },
@@ -663,7 +806,6 @@ function getCatalog() {
 }
 
 function nextBillNumber() {
-  // Starts at 2675 as shown in your screenshot if no prior counter exists
   const current = localStorage.getItem(COUNTER_KEY);
   const next = current ? Number(current) + 1 : 2675;
   localStorage.setItem(COUNTER_KEY, String(next));
@@ -804,7 +946,6 @@ function addProduct(name = "", qty = "1", rate = "") {
   qtyInput.value = qty;
   rateInput.value = rate;
 
-  // When user selects from dropdown, autofill both name and rate
   selectEl.addEventListener("change", () => {
     const idx = selectEl.value;
     if (idx !== "") {
@@ -818,12 +959,10 @@ function addProduct(name = "", qty = "1", rate = "") {
     render();
   });
 
-  // Live update preview on typing
   [nameInput, qtyInput, rateInput].forEach(input => {
     input.addEventListener("input", render);
   });
 
-  // Auto-save new product/rate to dropdown when finished editing
   [nameInput, rateInput].forEach(input => {
     input.addEventListener("blur", () => {
       const cleanName = nameInput.value.trim();
@@ -882,7 +1021,6 @@ function render() {
     </tr>`;
   }).join("");
 
-  // Adjust blank spacer height dynamically so total page height stays fixed like A4
   const blankCell = document.querySelector(".blank-space td");
   if (blankCell) {
     const calculatedHeight = Math.max(120, 560 - (cards.length * 27));
@@ -959,7 +1097,6 @@ try {
 $("billNo").value = nextBillNumber();
 $("billDate").value = today();
 
-// Pre-loaded with the exact 5 items from your screenshot
 addProduct("ECLASS 20A SWITCH BLACK (HI-FI)", "2", "80.00");
 addProduct("20A SOCKET BLACK (HI-FI)", "2", "110.00");
 addProduct("FLATINO WOOD 6 MO PLATE (HI-FI) BK", "2", "175.00");
